@@ -72,7 +72,7 @@ Switch verticals by editing `active_context` in `config/business_contexts.json` 
 You'll need Python 3.9+ and Node 16+.
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/thrid3v/DataLakehouse-SchemaAgnostic-RAG.git
 cd RetailNexus
 ```
 
