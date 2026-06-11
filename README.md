@@ -10,7 +10,7 @@ Built with Python, DuckDB, FastAPI, React and TypeScript.
 
 ## What makes it different
 
-Most "upload your data" tools map your columns onto a fixed schema and quietly drop everything that doesn't fit. RetailNexus keeps it all.
+Most "upload your data" tools map your columns onto a fixed schema and quietly drop everything that doesn't fit. RetailNexus keeps it all. The upload count is not restricted to one hence if your company maintains seperate records for customers, products, logistics etc. You can upload all of them seperately and RetailNexus can map them to a single star schema that is easily queryable.  
 
 Say you upload a transactions file that — alongside the usual `transaction_id`, `amount`, `user_id` — also has `loyalty_tier`, `weather_condition`, and `demand_forecast`. Those last three don't belong to any predefined table. Instead of discarding them, the pipeline infers their types and passes them straight through Bronze → Silver → Gold. The AI analyst introspects the live warehouse at query time, so the moment they land you can ask:
 
