@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+
+# Dependencies
+node_modules/
+dist/
+build/
+.env
+
+# Data (NEVER commit large data to git)
+data/
+*.parquet
+*.csv
+*.db
+
+# Logs
+logs/
+*.log
+
+# Claude Code (local dev tool config — not project code)
+CLAUDE.md
+
+# Generated / scratch
+openapi_tmp.json
+*_tmp.json
+test_*.json
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

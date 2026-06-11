@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Neo-Bento palette ──────────────────────────────────────────────
+       Near-black canvas, purple accent, solid accent-colored surfaces.
+       All hues are HSL triples consumed by Tailwind via hsl(var(--x)). */
+    --background: 0 0% 5%;          /* #0D0D0D — near-black canvas */
+    --foreground: 0 0% 100%;       /* #FFFFFF — text on dark */
+
+    --card: 0 0% 9%;               /* #171717 — dark (non-colored) card */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 270 70% 70%;        /* #B47FE8 — purple accent */
+    --primary-foreground: 0 0% 5%; /* black text on purple */
+
+    --secondary: 11 88% 56%;       /* #F2512C — coral */
+    --secondary-foreground: 0 0% 5%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 60%;  /* #9A9A9A — muted text on dark */
+
+    --accent: 270 70% 70%;         /* purple */
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 270 70% 70%;
+
+    --radius: 1.5rem;              /* 24px — cards/containers */
+
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 0 0% 85%;
+    --sidebar-primary: 270 70% 70%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 14%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 0 0% 14%;
+    --sidebar-ring: 270 70% 70%;
+
+    --glass: 0 0% 9%;
+    --glass-border: 0 0% 18%;
+    --glow-blue: 270 70% 70%;      /* purple */
+    --glow-purple: 270 76% 81%;    /* lavender */
+    --glow-teal: 11 88% 56%;       /* coral */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    /* Flat near-black with a single, very subtle purple lift for depth */
+    background-image: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(180, 127, 232, 0.06), transparent);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(0 0% 22%);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(270 50% 45%);
+  }
+
+  ::selection {
+    background: rgba(180, 127, 232, 0.35);
+  }
+}
+
+@layer components {
+  /* Dark (non-colored) card surface — charts, tables, panels */
+  .glass-card {
+    @apply bg-card rounded-card border border-border/70 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.6)];
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-accent-purple/40;
+  }
+
+  .bento-card {
+    @apply bg-card rounded-card border border-border/70 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.55)] relative overflow-hidden;
+  }
+
+  /* Solid accent-colored stat card. Fill rotates across siblings in a grid
+     so a row of KPIs reads yellow → lavender → coral. Black text/chips. */
+  .kpi-card {
+    @apply rounded-card p-6 relative overflow-hidden text-deep-charcoal;
+  }
+  .kpi-card:nth-child(3n + 1) {
+    background-color: #E8F035; /* yellow */
+  }
+  .kpi-card:nth-child(3n + 2) {
+    background-color: #C9A8F5; /* lavender */
+  }
+  .kpi-card:nth-child(3n + 3) {
+    background-color: #F2512C; /* coral */
+  }
+}
+
+@layer utilities {
+  .pill-button {
+    @apply rounded-pill bg-primary text-primary-foreground font-semibold px-6 py-2.5 transition-all duration-200 hover:shadow-[0_0_24px_rgba(180,127,232,0.45)] hover:scale-105;
+  }
+
+  .floating-dock {
+    @apply fixed left-6 top-1/2 -translate-y-1/2 bg-card rounded-pill border border-border/70 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.7)] p-3 flex flex-col gap-2 z-50;
+  }
+
+  .condensed-header {
+    @apply uppercase tracking-widest font-bold text-xs;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent-purple via-surface-lavender to-surface-coral bg-clip-text text-transparent;
+  }
+
+  .gradient-border {
+    @apply border border-transparent bg-gradient-to-r from-accent-purple/30 to-surface-coral/30;
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 40px -10px rgba(180, 127, 232, 0.35);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 40px -10px rgba(201, 168, 245, 0.35);
+  }
+
+  /* Subtle dot-grid backdrop for hero/empty sections */
+  .grid-bg {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 24px rgba(180, 127, 232, 0.5);
+  }
+}
